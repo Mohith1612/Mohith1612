@@ -21,8 +21,8 @@ A real-time multi-user whiteboard using CRDTs over a binary WebSocket protocol, 
 
 ### Open source
 
-**[floci](https://github.com/floci-io/floci)** &nbsp;·&nbsp; `Java` &nbsp;·&nbsp; local AWS emulator &nbsp;·&nbsp; [18 merged PRs](https://github.com/floci-io/floci/pulls?q=is%3Apr+author%3AMohith1612+is%3Amerged)<br>
-DynamoDB performance work: [querying only the requested partition](https://github.com/floci-io/floci/pull/6668) and [keeping the live item map instead of copying the table](https://github.com/floci-io/floci/pull/6915) in memory mode. Also [ECS tasks through capacity provider strategies](https://github.com/floci-io/floci/pull/5500), [ephemeral task volumes](https://github.com/floci-io/floci/pull/5511), Cognito auth flows, S3 multipart validation, and pagination fixes across SQS, EventBridge, and API Gateway.
+**[floci](https://github.com/floci-io/floci)** &nbsp;·&nbsp; `Java` &nbsp;·&nbsp; local AWS emulator &nbsp;·&nbsp; [19 merged PRs](https://github.com/floci-io/floci/pulls?q=is%3Apr+author%3AMohith1612+is%3Amerged)<br>
+DynamoDB performance work: [querying only the requested partition](https://github.com/floci-io/floci/pull/6668) and [keeping the live item map instead of copying the table](https://github.com/floci-io/floci/pull/6915) in memory mode. Also [ECS tasks through capacity provider strategies](https://github.com/floci-io/floci/pull/5500), [ephemeral task volumes](https://github.com/floci-io/floci/pull/5511), Cognito auth flows, S3 multipart validation, and pagination fixes across SQS, EventBridge, and API Gateway, and [letting the RDS master user install supported untrusted PostgreSQL extensions](https://github.com/floci-io/floci/pull/10873).
 
 **[cloud-init](https://github.com/canonical/cloud-init)** &nbsp;·&nbsp; `Python` &nbsp;·&nbsp; Canonical &nbsp;·&nbsp; [11 merged PRs](https://github.com/canonical/cloud-init/pulls?q=is%3Apr+author%3AMohith1612+is%3Amerged)<br>
 Fixed [unlocking an account wiping the user's password hash whenever `passwd -u` printed unrelated stderr](https://github.com/canonical/cloud-init/pull/7191) and [BSD device lookups silently missing labels like `BACKUP` or `EFI` because `lstrip()` was used to drop a prefix](https://github.com/canonical/cloud-init/pull/7417), then [the same `lstrip()` bug mangling IPv6 scopes in `ifconfig` parsing](https://github.com/canonical/cloud-init/pull/7421), plus type annotations across the networking, datasource, and templating modules.
@@ -36,7 +36,10 @@ Fixes to the `ops.testing` harness: [action results are now copied instead of sh
 **[LXD](https://github.com/canonical/lxd)** &nbsp;·&nbsp; `Go` &nbsp;·&nbsp; Canonical &nbsp;·&nbsp; [1 merged PR](https://github.com/canonical/lxd/pulls?q=is%3Apr+author%3AMohith1612+is%3Amerged)<br>
 [A test that a CA-signed server certificate plus `client.ca` lets `lxc remote add` skip the certificate prompt](https://github.com/canonical/lxd/pull/19480).
 
-In review: LXD ([resolving instance profile IDs in a single query](https://github.com/canonical/lxd/pull/19483) and [PowerStore volume cleanup](https://github.com/canonical/lxd/pull/19510)) · [SigNoz dashboards](https://github.com/SigNoz/dashboards/pull/397)
+**[SigNoz dashboards](https://github.com/SigNoz/dashboards)** &nbsp;·&nbsp; observability &nbsp;·&nbsp; [1 merged PR](https://github.com/SigNoz/dashboards/pulls?q=is%3Apr+author%3AMohith1612+is%3Amerged)<br>
+[A Prometheus Node Exporter dashboard](https://github.com/SigNoz/dashboards/pull/397) for metrics ingested through the OpenTelemetry Collector, covering CPU, memory, filesystem, disk, network, and load.
+
+In review: LXD ([resolving instance profile IDs in a single query](https://github.com/canonical/lxd/pull/19483) and [PowerStore volume cleanup](https://github.com/canonical/lxd/pull/19510))
 
 ---
 
