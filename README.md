@@ -39,7 +39,7 @@ Fixes to the `ops.testing` harness: [action results are now copied instead of sh
 **[SigNoz dashboards](https://github.com/SigNoz/dashboards)** &nbsp;·&nbsp; observability &nbsp;·&nbsp; [1 merged PR](https://github.com/SigNoz/dashboards/pulls?q=is%3Apr+author%3AMohith1612+is%3Amerged)<br>
 [A Prometheus Node Exporter dashboard](https://github.com/SigNoz/dashboards/pull/397) for metrics ingested through the OpenTelemetry Collector, covering CPU, memory, filesystem, disk, network, and load.
 
-In review: LXD ([resolving instance profile IDs in a single query](https://github.com/canonical/lxd/pull/19483) and [PowerStore volume cleanup](https://github.com/canonical/lxd/pull/19510))
+In review: LXD ([resolving instance profile IDs in a single query](https://github.com/canonical/lxd/pull/19483) and [PowerStore volume cleanup](https://github.com/canonical/lxd/pull/19510)) · cloud-init ([honoring `ssh_import_id` on the default user](https://github.com/canonical/cloud-init/pull/7050) and [correcting the documented config drive `dsmode` default](https://github.com/canonical/cloud-init/pull/7009))
 
 ---
 
