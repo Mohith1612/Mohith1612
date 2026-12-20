@@ -1,61 +1,53 @@
 # Mohith N
 
-Backend and systems engineer focused on **storage, distributed systems, and reliability**. I like building the durable, concurrent, failure-tolerant layer that sits underneath applications — and understanding exactly how it behaves when pushed past its limits.
+**Backend & systems engineer** · storage, distributed systems, reliability
 
-B.Tech in Computer Science, Dayananda Sagar University (2025). Currently Founding Engineer at SiteSmart.
+I build the durable, concurrent layer that sits underneath applications, and I like knowing exactly how it behaves when pushed past its limits. Founding Engineer at SiteSmart. B.Tech in Computer Science, Dayananda Sagar University (2025).
 
----
-
-### Featured projects
-
-**[WAL Engine](https://github.com/Mohith1612/wal)** &nbsp;·&nbsp; `Go`<br>
-A crash-consistent Write-Ahead Log engine: segmented append-only storage, CRC32C corruption detection, concurrent group commit with strict LSN ordering, and checkpoint-assisted crash recovery. Validated with 90+ tests including fault injection and chaos testing. Models the durability internals found in systems like PostgreSQL WAL and RocksDB.
-
-**[Distributed Job Queue](https://github.com/Mohith1612/job-queue-system)** &nbsp;·&nbsp; `Python` `FastAPI` `Redis` `PostgreSQL` `Kubernetes` &nbsp;·&nbsp; [Live](https://queue.mohith16.com)<br>
-A priority job queue with exponential-backoff-with-jitter retries, idempotent request handling, per-job execution timeouts, and worker crash recovery. Multi-queue Redis scheduling, PostgreSQL-backed job state, and a Kubernetes (kind) deployment. Load-tested with k6 to find the worker-throughput scaling ceiling.
-
-**[Collaborative Canvas](https://github.com/Mohith1612/canvas)** &nbsp;·&nbsp; `TypeScript` `Yjs` `uWebSockets.js` &nbsp;·&nbsp; [Live](https://canvas.mohith16.com)<br>
-A real-time multi-user whiteboard using CRDTs over a binary WebSocket protocol, with per-socket backpressure handling and measured graceful degradation under load.
+[Portfolio](https://mohith16.com) &nbsp;·&nbsp; [Blog](https://blog.mohith16.com) &nbsp;·&nbsp; [LinkedIn](https://linkedin.com/in/Mohith16) &nbsp;·&nbsp; mohith.work16@gmail.com
 
 ---
 
 ### Open source
 
-**[floci](https://github.com/floci-io/floci)** &nbsp;·&nbsp; `Java` &nbsp;·&nbsp; local AWS emulator &nbsp;·&nbsp; [22 merged PRs](https://github.com/floci-io/floci/pulls?q=is%3Apr+author%3AMohith1612+is%3Amerged)<br>
-DynamoDB performance work: [querying only the requested partition](https://github.com/floci-io/floci/pull/6668) and [keeping the live item map instead of copying the table](https://github.com/floci-io/floci/pull/6915) in memory mode. Also [ECS tasks through capacity provider strategies](https://github.com/floci-io/floci/pull/5500), [ephemeral task volumes](https://github.com/floci-io/floci/pull/5511), Cognito auth flows, S3 multipart validation, and pagination fixes across SQS, EventBridge, and API Gateway, and [letting the RDS master user install supported untrusted PostgreSQL extensions](https://github.com/floci-io/floci/pull/10873). More recently, [filling in EMR application versions from the release catalog in `DescribeCluster`](https://github.com/floci-io/floci/pull/11479), [paging Glue `QuerySchemaVersionMetadata` by `MaxResults` and `NextToken`](https://github.com/floci-io/floci/pull/11503), and [encoding a missing response member as null in CBOR, matching the JSON protocol](https://github.com/floci-io/floci/pull/11475).
+40 merged PRs upstream, across Canonical projects, the floci AWS emulator and typeshed.
 
-**[cloud-init](https://github.com/canonical/cloud-init)** &nbsp;·&nbsp; `Python` &nbsp;·&nbsp; Canonical &nbsp;·&nbsp; [11 merged PRs](https://github.com/canonical/cloud-init/pulls?q=is%3Apr+author%3AMohith1612+is%3Amerged)<br>
-Fixed [unlocking an account wiping the user's password hash whenever `passwd -u` printed unrelated stderr](https://github.com/canonical/cloud-init/pull/7191) and [BSD device lookups silently missing labels like `BACKUP` or `EFI` because `lstrip()` was used to drop a prefix](https://github.com/canonical/cloud-init/pull/7417), then [the same `lstrip()` bug mangling IPv6 scopes in `ifconfig` parsing](https://github.com/canonical/cloud-init/pull/7421), plus type annotations across the networking, datasource, and templating modules.
+**[floci](https://github.com/floci-io/floci)** &nbsp;·&nbsp; local AWS emulator &nbsp;·&nbsp; `Java` &nbsp;·&nbsp; [22 merged](https://github.com/floci-io/floci/pulls?q=is%3Apr+author%3AMohith1612+is%3Amerged)
+- DynamoDB performance: [partition-scoped queries](https://github.com/floci-io/floci/pull/6668) and [no full-table copy in memory mode](https://github.com/floci-io/floci/pull/6915)
+- ECS [capacity-provider strategies](https://github.com/floci-io/floci/pull/5500) and [ephemeral task volumes](https://github.com/floci-io/floci/pull/5511), plus fixes across Cognito, S3, SQS, EventBridge, RDS, EMR and Glue
 
-**[typeshed](https://github.com/python/typeshed)** &nbsp;·&nbsp; `Python` &nbsp;·&nbsp; [3 merged PRs](https://github.com/python/typeshed/pulls?q=is%3Apr+author%3AMohith1612+is%3Amerged)<br>
-Return types for the `docker` library stubs.
+**[cloud-init](https://github.com/canonical/cloud-init)** &nbsp;·&nbsp; Canonical &nbsp;·&nbsp; `Python` &nbsp;·&nbsp; [11 merged](https://github.com/canonical/cloud-init/pulls?q=is%3Apr+author%3AMohith1612+is%3Amerged)
+- Fixed account unlock [wiping the user's password hash](https://github.com/canonical/cloud-init/pull/7191) when `passwd -u` wrote to stderr
+- Fixed `lstrip()` prefix bugs that [dropped BSD device labels](https://github.com/canonical/cloud-init/pull/7417) and [mangled IPv6 scopes](https://github.com/canonical/cloud-init/pull/7421); type annotations across networking, datasources and templating
 
-**[ops](https://github.com/canonical/operator)** &nbsp;·&nbsp; `Python` &nbsp;·&nbsp; Canonical's Juju charm framework &nbsp;·&nbsp; [2 merged PRs](https://github.com/canonical/operator/pulls?q=is%3Apr+author%3AMohith1612+is%3Amerged)<br>
-Fixes to the `ops.testing` harness: [action results are now copied instead of shared](https://github.com/canonical/operator/pull/2921), and [errors from `exec()` writers surface from `wait()`](https://github.com/canonical/operator/pull/3071).
+**[ops](https://github.com/canonical/operator)** &nbsp;·&nbsp; Canonical's Juju charm framework &nbsp;·&nbsp; `Python` &nbsp;·&nbsp; [2 merged](https://github.com/canonical/operator/pulls?q=is%3Apr+author%3AMohith1612+is%3Amerged)
+- `ops.testing` fixes: [action results copied, not shared](https://github.com/canonical/operator/pull/2921), and [`exec()` writer errors surfaced from `wait()`](https://github.com/canonical/operator/pull/3071)
 
-**[LXD](https://github.com/canonical/lxd)** &nbsp;·&nbsp; `Go` &nbsp;·&nbsp; Canonical &nbsp;·&nbsp; [1 merged PR](https://github.com/canonical/lxd/pulls?q=is%3Apr+author%3AMohith1612+is%3Amerged)<br>
-[A test that a CA-signed server certificate plus `client.ca` lets `lxc remote add` skip the certificate prompt](https://github.com/canonical/lxd/pull/19480).
+**[LXD](https://github.com/canonical/lxd)** &nbsp;·&nbsp; Canonical &nbsp;·&nbsp; `Go` &nbsp;·&nbsp; [1 merged](https://github.com/canonical/lxd/pulls?q=is%3Apr+author%3AMohith1612+is%3Amerged)
+- [Test coverage for CA-signed server certificates with `client.ca`](https://github.com/canonical/lxd/pull/19480) in `lxc remote add`
 
-**[SigNoz dashboards](https://github.com/SigNoz/dashboards)** &nbsp;·&nbsp; observability &nbsp;·&nbsp; [1 merged PR](https://github.com/SigNoz/dashboards/pulls?q=is%3Apr+author%3AMohith1612+is%3Amerged)<br>
-[A Prometheus Node Exporter dashboard](https://github.com/SigNoz/dashboards/pull/397) for metrics ingested through the OpenTelemetry Collector, covering CPU, memory, filesystem, disk, network, and load.
+Also: [typeshed](https://github.com/python/typeshed/pulls?q=is%3Apr+author%3AMohith1612+is%3Amerged) (3 merged, `docker` stub types) &nbsp;·&nbsp; [SigNoz dashboards](https://github.com/SigNoz/dashboards/pull/397) (Node Exporter dashboard)
 
-In review: LXD ([resolving instance profile IDs in a single query](https://github.com/canonical/lxd/pull/19483) and [PowerStore volume cleanup](https://github.com/canonical/lxd/pull/19510)) · cloud-init ([honoring `ssh_import_id` on the default user](https://github.com/canonical/cloud-init/pull/7050) and [correcting the documented config drive `dsmode` default](https://github.com/canonical/cloud-init/pull/7009))
+**In review:** LXD [#19483](https://github.com/canonical/lxd/pull/19483) (profile IDs in one query), [#19510](https://github.com/canonical/lxd/pull/19510) (PowerStore cleanup) &nbsp;·&nbsp; cloud-init [#7050](https://github.com/canonical/cloud-init/pull/7050) (`ssh_import_id` on the default user), [#7009](https://github.com/canonical/cloud-init/pull/7009) (ConfigDrive `dsmode` docs)
 
 ---
 
-### Writing
+### Projects
 
-I write about storage internals, performance engineering, and real-world debugging at **[blog.mohith16.com](https://blog.mohith16.com)**.
+**[WAL Engine](https://github.com/Mohith1612/wal)** &nbsp;·&nbsp; `Go`<br>
+A crash-consistent write-ahead log: segmented append-only storage, CRC32C corruption detection, group commit with strict LSN ordering, and checkpoint-assisted recovery. 90+ tests, including fault injection and chaos testing.
+
+**[Distributed Job Queue](https://github.com/Mohith1612/job-queue-system)** &nbsp;·&nbsp; `Python` `FastAPI` `Redis` `PostgreSQL` `Kubernetes` &nbsp;·&nbsp; [Live](https://queue.mohith16.com)<br>
+Priority queue with jittered exponential-backoff retries, idempotent requests, per-job timeouts and worker crash recovery. Load-tested with k6 to find the worker-throughput ceiling.
+
+**[Collaborative Canvas](https://github.com/Mohith1612/canvas)** &nbsp;·&nbsp; `TypeScript` `Yjs` `uWebSockets.js` &nbsp;·&nbsp; [Live](https://canvas.mohith16.com)<br>
+Real-time multi-user whiteboard using CRDTs over a binary WebSocket protocol, with per-socket backpressure and measured degradation under load.
 
 ---
 
 ### Tech
 
-**Languages:** Go · Python · TypeScript · SQL<br>
-**Infrastructure & tools:** Linux · Docker · Kubernetes · PostgreSQL · Redis · Prometheus · k6 · GitHub Actions · AWS
+**Languages:** Go · Python · TypeScript · Java · SQL<br>
+**Infrastructure:** Linux · Docker · Kubernetes · PostgreSQL · Redis · Prometheus · k6 · GitHub Actions · AWS
 
----
-
-### Reach me
-
-[LinkedIn](https://linkedin.com/in/Mohith16) &nbsp;·&nbsp; [Portfolio](https://mohith16.com) &nbsp;·&nbsp; mohith.work16@gmail.com
+I write about storage internals, performance and real-world debugging at **[blog.mohith16.com](https://blog.mohith16.com)**.
